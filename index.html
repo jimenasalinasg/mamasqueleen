@@ -37,7 +37,10 @@
   .by small { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; letter-spacing: .14em; font-weight: 400; }
 
   main { flex: 1; display: grid; place-items: center; padding: 8px var(--gutter); }
-  .view { width: 100%; display: grid; place-items: center; }
+  .view { width: 100%; display: grid; place-items: center; overflow: hidden; }
+  .book { flex: none; }
+  #read { display: flex; justify-content: center; align-items: center; }
+  #read[hidden] { display: none; }
   /* librito */
   .book { position: relative; perspective: 2400px; transition: transform .7s cubic-bezier(.4,.1,.2,1); }
   .leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.4,.1,.2,1); cursor: pointer; }
@@ -57,7 +60,7 @@
   .cut::before { content: "✂"; position: absolute; left: -22px; top: -16px; font-size: 22px; color: var(--green); }
   .cut-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, 6px); font: 700 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; background: var(--green); color: #1b386f; padding: 2px 6px; white-space: nowrap; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 900px; width: 100%; }
-  .steps li { display: grid; gap: 8px; font: 400 15px/1.3 var(--hand); }
+  .steps li { display: grid; align-content: start; gap: 8px; font: 400 15px/1.3 var(--hand); }
   .steps svg { width: 100%; height: 56px; }
   .steps b { font: 700 11px var(--mono); color: var(--green); letter-spacing: .14em; }
   /* controles */
@@ -140,15 +143,22 @@
     const el = document.createElement("div");
     el.className = "leaf";
     el.innerHTML = `<img class="front" src="${f.src}" alt="${f.alt}" draggable="false"><img class="back" src="${b.src}" alt="${b.alt}" draggable="false">`;
-    el.addEventListener("click", () => go(el.classList.contains("flipped") ? k : k + 1));
+    el.addEventListener("click", () => (isMobile() ? stepBy(1) : go(el.classList.contains("flipped") ? k : k + 1)));
     book.appendChild(el);
     leaves.push(el);
   }
   // n = hojas pasadas (0 portada … 4 contraportada)
-  let n = 0;
+  let n = 0, pi = 0;
+  const isMobile = () => document.documentElement.clientWidth < 600;
   const prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count");
-  function go(i) {
+  // móvil: una página a la vez (pi 0..7); escritorio: doble página (n 0..4)
+  function goPage(i) {
+    pi = Math.max(0, Math.min(7, i));
+    go(Math.ceil(pi / 2), pi);
+  }
+  function go(i, page) {
     n = Math.max(0, Math.min(4, i));
+    if (page === undefined) pi = n === 0 ? 0 : 2 * n - 1;
     leaves.forEach((l, k) => {
       l.classList.toggle("flipped", k < n);
       l.style.zIndex = k < n ? k + 1 : 10 - k;
@@ -156,19 +166,22 @@
       l.querySelector(".back").setAttribute("aria-hidden", k >= n);
     });
     // cerrado: centra la mitad visible
-    const shift = n === 0 ? -25 : n === 4 ? 25 : 0;
+    const showLeft = pi % 2 === 1;
+    const shift = n === 0 ? -25 : n === 4 ? 25 : isMobile() ? (showLeft ? 25 : -25) : 0;
     book.style.transform = `translateX(${shift}%)`;
-    count.textContent = n === 0 ? "cover" : n === 4 ? "8 / 8" : `${2 * n}–${2 * n + 1} / 8`;
-    prev.disabled = n === 0; next.disabled = n === 4;
+    count.textContent = isMobile() ? (pi === 0 ? "cover" : `${pi + 1} / 8`) : n === 0 ? "cover" : n === 4 ? "8 / 8" : `${2 * n}–${2 * n + 1} / 8`;
+    prev.disabled = isMobile() ? pi === 0 : n === 0;
+    next.disabled = isMobile() ? pi === 7 : n === 4;
     try { history.replaceState(null, "", "#" + n); } catch (e) {}
   }
-  prev.onclick = () => go(n - 1);
-  next.onclick = () => go(n + 1);
+  const stepBy = d => (isMobile() ? goPage(pi + d) : go(n + d));
+  prev.onclick = () => stepBy(-1);
+  next.onclick = () => stepBy(1);
   document.getElementById("home").onclick = () => { setMode(false); go(0); };
-  addEventListener("keydown", e => { if (e.key === "ArrowRight") go(n + 1); if (e.key === "ArrowLeft") go(n - 1); });
+  addEventListener("keydown", e => { if (e.key === "ArrowRight") stepBy(1); if (e.key === "ArrowLeft") stepBy(-1); });
   let tx = null;
   book.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
-  book.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(n + (dx < 0 ? 1 : -1)); tx = null; });
+  book.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) stepBy(dx < 0 ? 1 : -1); tx = null; });
 
   // hoja: imposición clásica de 8 caras (fila superior al revés)
   const sheet = document.getElementById("sheet");
@@ -183,12 +196,12 @@
   function size() {
     const hdr = document.querySelector("header").offsetHeight + document.querySelector("footer").offsetHeight + 60;
     const H = Math.max(240, innerHeight - hdr), W = document.documentElement.clientWidth - 32;
-    const pw = Math.min(H * RATIO, W / 2);
+    const pw = Math.min(H * RATIO, isMobile() ? W : W / 2);
     book.style.width = pw * 2 + "px"; book.style.height = pw / RATIO + "px";
     const cw = Math.min(W / 4, (H * .62) / 2 * RATIO);
     sheet.style.width = cw * 4 + "px"; sheet.style.height = (cw / RATIO) * 2 + "px";
   }
-  addEventListener("resize", size);
+  addEventListener("resize", () => { size(); go(n, pi); });
 
   const read = document.getElementById("read"), sv = document.getElementById("sheetView");
   const mR = document.getElementById("modeRead"), mS = document.getElementById("modeSheet");
