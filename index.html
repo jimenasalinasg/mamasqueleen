@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi corazón anhela hermanas · Mamás que Leen</title>
+<meta name="theme-color" content="#23458f">
+<meta name="description" content="“Mi corazón anhela hermanas” (My heart longs for sisters): a collage zine from the Ecofeminism and Collage Creation Workshop with Mamás que Leen. An invitation to create and be part of the Future.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #23458f;
+    --paper-deep: #1b386f;
+    --ink: #f4f2fb;
+    --green: #d9f53c;
+    --green-deep: #d9f53c;
+    --hand: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Space Mono", ui-monospace, Menlo, monospace;
+    --gutter: 16px;
+  }
+  :root { color-scheme: dark; }
+  body { background-image: radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.07), transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(0,0,0,.18), transparent 60%); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--hand); display: flex; flex-direction: column; min-height: 100svh; overflow-x: hidden; }
+  header, footer { padding: 18px var(--gutter); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .title { margin: 0; font-family: var(--mono); font-weight: 400; letter-spacing: .2em; font-size: 13px; line-height: 1; color: var(--green); }
+  .home { display: grid; grid-template-columns: auto auto auto; column-gap: 0; padding: 0; margin: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; line-height: inherit; text-align: left; cursor: pointer; transition: color .2s, background .2s; }
+  .home span { border: 2px solid var(--green); padding: 8px 10px 7px; margin-left: -2px; }
+  .home span:nth-child(2) { transform: translateY(10px); }
+  .home:hover span { background: var(--green); color: var(--paper); }
+  .home:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+  .by { display: grid; justify-items: end; gap: 8px; font-size: clamp(26px, 3.4vw, 46px); font-weight: 300; letter-spacing: -.02em; line-height: 1.02; color: var(--ink); margin: 0; text-align: right; }
+  .by small { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: .7; letter-spacing: .14em; font-weight: 400; }
+
+  main { flex: 1; display: grid; place-items: center; padding: 8px var(--gutter); }
+  .view { width: 100%; display: grid; place-items: center; }
+  /* librito */
+  .book { position: relative; perspective: 2400px; transition: transform .7s cubic-bezier(.4,.1,.2,1); }
+  .leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.4,.1,.2,1); cursor: pointer; }
+  .leaf.flipped { transform: rotateY(-180deg); }
+  .leaf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 16px 34px -18px rgba(0,0,0,.6); user-select: none; -webkit-user-drag: none; }
+  .leaf img.back { transform: rotateY(180deg); }
+  .leaf::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.18), transparent 6%); }
+  /* hoja desplegada */
+  .sheet-wrap { display: grid; gap: 22px; justify-items: center; width: 100%; }
+  .sheet { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; background: #fff; box-shadow: 0 20px 50px -24px rgba(0,0,0,.7); }
+  .cell { position: relative; overflow: hidden; outline: 1px dashed rgba(35,69,143,.45); outline-offset: -1px; }
+  .cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cell.up img { transform: rotate(180deg); }
+  .cell .n { position: absolute; left: 6px; bottom: 6px; font: 700 11px var(--mono); background: var(--green); color: #1b386f; padding: 2px 6px; }
+  .cell.up .n { left: auto; right: 6px; bottom: auto; top: 6px; }
+  .cut { position: absolute; top: 50%; left: 25%; width: 50%; height: 0; border-top: 3px solid var(--green); transform: translateY(-1.5px); filter: drop-shadow(0 0 1px #1b386f); }
+  .cut::before { content: "✂"; position: absolute; left: -22px; top: -16px; font-size: 22px; color: var(--green); }
+  .cut-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, 6px); font: 700 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; background: var(--green); color: #1b386f; padding: 2px 6px; white-space: nowrap; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; max-width: 900px; width: 100%; }
+  .steps li { display: grid; gap: 8px; font: 400 15px/1.3 var(--hand); }
+  .steps svg { width: 100%; height: 56px; }
+  .steps b { font: 700 11px var(--mono); color: var(--green); letter-spacing: .14em; }
+  /* controles */
+  .controls { display: flex; align-items: center; gap: 14px; }
+  .arrow { display: grid; place-items: center; padding: 0; background: none; color: var(--green); border: 2px solid var(--green); border-radius: 999px; width: 44px; height: 44px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+  .arrow svg { width: 20px; height: 20px; }
+  .arrow:hover:not(:disabled) { background: var(--green); color: var(--paper); }
+  .arrow:disabled { opacity: .3; cursor: default; }
+  .count { font-family: var(--mono); font-size: 13px; color: var(--green); min-width: 8ch; text-align: center; }
+  .toggle { display: inline-flex; border: 2px solid var(--green); border-radius: 999px; overflow: hidden; }
+  .toggle button { border: 0; background: none; color: var(--green); font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 0 16px; height: 40px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--green); color: var(--paper); }
+  button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  footer { align-items: center; padding-bottom: 24px; }
+  .article { font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--green); padding-bottom: 3px; }
+  .credit { margin: 0; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; opacity: .7; max-width: 34ch; }
+  .article:hover { color: var(--green); }
+  @media (max-width: 700px) {
+    header { padding-top: 14px; }
+    .by { justify-items: start; text-align: left; font-size: 28px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    footer { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 class="title"><button type="button" class="home" id="home" aria-label="Mamás que Leen, back to the cover" title="Back to the cover"><span aria-hidden="true">MAMÁS</span><span aria-hidden="true">QUE</span><span aria-hidden="true">LEEN</span></button></h1>
+  <p class="by"><span lang="es">“Mi corazón anhela hermanas”</span><small>My heart longs for sisters · Ecofeminism &amp; collage workshop · Raval, Barcelona · 2023</small></p>
+</header>
+
+<main>
+  <section class="view" id="read" aria-label="Read the zine">
+    <div class="book" id="book"></div>
+  </section>
+  <section class="view" id="sheetView" hidden aria-label="The unfolded sheet">
+    <div class="sheet-wrap">
+      <div class="sheet" id="sheet"></div>
+      <ol class="steps">
+        <li><svg viewBox="0 0 120 56"><rect x="10" y="6" width="100" height="44" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="28" x2="110" y2="28" stroke="#d9f53c" stroke-width="2" stroke-dasharray="4 3"/></svg><b>01</b>Fold the sheet in half lengthwise.</li>
+        <li><svg viewBox="0 0 120 56"><rect x="10" y="6" width="100" height="44" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="#d9f53c" stroke-width="2" stroke-dasharray="4 3"><line x1="35" y1="6" x2="35" y2="50"/><line x1="60" y1="6" x2="60" y2="50"/><line x1="85" y1="6" x2="85" y2="50"/></g></svg><b>02</b>Unfold it and fold it into four, widthwise.</li>
+        <li><svg viewBox="0 0 120 56"><rect x="10" y="6" width="100" height="44" fill="none" stroke="currentColor" stroke-width="2"/><line x1="35" y1="28" x2="85" y2="28" stroke="#d9f53c" stroke-width="3"/><text x="22" y="33" fill="#d9f53c" font-size="14">✂</text></svg><b>03</b>Cut along the centre, only between the two middle folds.</li>
+        <li><svg viewBox="0 0 120 56"><path d="M20 28 L45 10 L60 28 L75 10 L100 28 L75 46 L60 28 L45 46 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>04</b>Fold it lengthwise, push the ends to the centre and fold it into a booklet. Now make your own: what future do you imagine?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="controls" id="readControls">
+    <button class="arrow" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="count" id="count" aria-live="polite"></div>
+    <button class="arrow" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <a class="article" href="https://medium.com/tomorrows/ecofeminism-and-collage-creation-workshop-with-mam%C3%A1s-que-leen-an-invitation-to-create-and-be-part-f8e28d05dd30" target="_blank" rel="noopener">Read the workshop reflection ↗</a>
+  <p class="credit">A workshop by Carolina Almeida and Jimena Salinas (MDEF · IAAC, Elisava) with Mamás que Leen</p>
+  <div class="toggle" role="group" aria-label="Mode">
+    <button id="modeRead" aria-pressed="true">Read</button>
+    <button id="modeSheet" aria-pressed="false">Unfold the sheet</button>
+  </div>
+</footer>
+
+<script>
+  // 8 caras: portada + 7 collages
+  const pages = [
+    { src: "img/p1.jpg", alt: "Cover: “Mi corazón anhela hermanas” (My heart longs for sisters). Collage creation with Mamás que Leen." },
+    { src: "img/p2.jpg", alt: "Collage by Bouchra, who chose the words Tranquilidad (Tranquility) and Paz (Peace): snowy mountains, a garden in bloom, petals and a rose." },
+    { src: "img/p3.jpg", alt: "Collage by Lina, who chose the words Protección (Protection), Capacidad (Capacity), Comenzar (Begin), Poder (Power) and Placer (Pleasure): women playing music, dancing and veiled, among flowers." },
+    { src: "img/p4.jpg", alt: "Collage by Karin, who chose the words Esfuerzo (Effort) and Cambios (Changes): a cut-out face with a mouth open in a shout." },
+    { src: "img/p5.jpg", alt: "Collage by Kulwinder Kaur, who chose the words Plantas (Plants) and Jardín (Garden): botanical illustrations and red hearts." },
+    { src: "img/p6.jpg", alt: "Collage by Kazi Sonia Alam, who chose the words Poder (Power) and Cuidado (Care): a lotería card with a duck, gardens, balconies and dancing women." },
+    { src: "img/p7.jpg", alt: "Collage by Khadiza, who chose the words Tierra (Earth) and Poder (Power): women in the fields, colourful fabrics, a fan and vegetables." },
+    { src: "img/p8.jpg", alt: "Collage by Souad, who chose the words Abuela (Grandmother), Amor (Love) and Cuidado (Care): plates, colourful figures and a red heart." },
+  ];
+  const RATIO = 1405 / 1989;
+  const book = document.getElementById("book");
+  const leaves = [];
+  for (let k = 0; k < 4; k++) {
+    const f = pages[2 * k], b = pages[2 * k + 1];
+    const el = document.createElement("div");
+    el.className = "leaf";
+    el.innerHTML = `<img class="front" src="${f.src}" alt="${f.alt}" draggable="false"><img class="back" src="${b.src}" alt="${b.alt}" draggable="false">`;
+    el.addEventListener("click", () => go(el.classList.contains("flipped") ? k : k + 1));
+    book.appendChild(el);
+    leaves.push(el);
+  }
+  // n = hojas pasadas (0 portada … 4 contraportada)
+  let n = 0;
+  const prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count");
+  function go(i) {
+    n = Math.max(0, Math.min(4, i));
+    leaves.forEach((l, k) => {
+      l.classList.toggle("flipped", k < n);
+      l.style.zIndex = k < n ? k + 1 : 10 - k;
+      l.querySelector(".front").setAttribute("aria-hidden", k < n);
+      l.querySelector(".back").setAttribute("aria-hidden", k >= n);
+    });
+    // cerrado: centra la mitad visible
+    const shift = n === 0 ? -25 : n === 4 ? 25 : 0;
+    book.style.transform = `translateX(${shift}%)`;
+    count.textContent = n === 0 ? "cover" : n === 4 ? "8 / 8" : `${2 * n}–${2 * n + 1} / 8`;
+    prev.disabled = n === 0; next.disabled = n === 4;
+    try { history.replaceState(null, "", "#" + n); } catch (e) {}
+  }
+  prev.onclick = () => go(n - 1);
+  next.onclick = () => go(n + 1);
+  document.getElementById("home").onclick = () => { setMode(false); go(0); };
+  addEventListener("keydown", e => { if (e.key === "ArrowRight") go(n + 1); if (e.key === "ArrowLeft") go(n - 1); });
+  let tx = null;
+  book.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  book.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(n + (dx < 0 ? 1 : -1)); tx = null; });
+
+  // hoja: imposición clásica de 8 caras (fila superior al revés)
+  const sheet = document.getElementById("sheet");
+  [[5,4,3,2],[6,7,8,1]].forEach((row, r) => row.forEach(num => {
+    const c = document.createElement("div");
+    c.className = "cell" + (r === 0 ? " up" : "");
+    c.innerHTML = `<img src="${pages[num - 1].src}" alt="" draggable="false"><span class="n">${num}</span>`;
+    sheet.appendChild(c);
+  }));
+  sheet.insertAdjacentHTML("beforeend", `<div class="cut"></div><span class="cut-label">cut</span>`);
+
+  function size() {
+    const hdr = document.querySelector("header").offsetHeight + document.querySelector("footer").offsetHeight + 60;
+    const H = Math.max(240, innerHeight - hdr), W = document.documentElement.clientWidth - 32;
+    const pw = Math.min(H * RATIO, W / 2);
+    book.style.width = pw * 2 + "px"; book.style.height = pw / RATIO + "px";
+    const cw = Math.min(W / 4, (H * .62) / 2 * RATIO);
+    sheet.style.width = cw * 4 + "px"; sheet.style.height = (cw / RATIO) * 2 + "px";
+  }
+  addEventListener("resize", size);
+
+  const read = document.getElementById("read"), sv = document.getElementById("sheetView");
+  const mR = document.getElementById("modeRead"), mS = document.getElementById("modeSheet");
+  function setMode(s) {
+    read.hidden = s; sv.hidden = !s;
+    document.getElementById("readControls").style.visibility = s ? "hidden" : "";
+    mR.setAttribute("aria-pressed", !s); mS.setAttribute("aria-pressed", s);
+    size();
+  }
+  mR.onclick = () => setMode(false);
+  mS.onclick = () => setMode(true);
+
+  size();
+  go(parseInt(location.hash.slice(1), 10) || 0);
+</script>
+</body>
+</html>
